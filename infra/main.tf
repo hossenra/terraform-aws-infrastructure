@@ -28,10 +28,10 @@ resource "aws_security_group" "server" {
 
 resource "aws_instance" "server" {
   #checkov:skip=CKV2_AWS_41:Isolated lab instance with no AWS API access, so no IAM role is needed
+  #checkov:skip=CKV_AWS_135:t3 is Nitro-based and EBS-optimized by default; setting the flag forces replacement
   ami           = data.aws_ssm_parameter.al2023.value
   instance_type = var.instance_type
   monitoring    = true
-  ebs_optimized = true
 
   subnet_id                   = sort(data.aws_subnets.default.ids)[0]
   associate_public_ip_address = false
